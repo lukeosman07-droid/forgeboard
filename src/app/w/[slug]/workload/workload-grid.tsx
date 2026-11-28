@@ -53,7 +53,7 @@ export default function WorkloadGrid({ slug, enabled }: { slug: string; enabled:
   }
   const grid = result?.key === key ? result.grid : null;
   if (grid === "error") return <p className="mt-6 text-red-300">Couldn&apos;t load the workload. Please refresh.</p>;
-  if (!grid) return <div className="mt-6 h-96 animate-pulse rounded-xl bg-white/5" aria-label="Loading workload" />;
+  if (!grid) return <div role="status" className="mt-6 h-96 animate-pulse rounded-xl bg-white/5"><span className="sr-only">Loading workload</span></div>;
 
   const totals = {
     overdue: grid.people.reduce((n, p) => n + p.overdue.open, 0),
