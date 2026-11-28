@@ -97,8 +97,9 @@ jobs:
 
       - name: Load test and Lighthouse (landing page, help and the demo project)
         run: |
-          # A throwaway Stripe secret so forged webhooks are checked, not refused as "not configured".
-          STRIPE_WEBHOOK_SECRET=whsec_ci_loadtest npm run start -- --port 3100 > "$RUNNER_TEMP/server.log" 2>&1 &
+          # Throwaway Stripe values so forged webhooks are checked, not refused as "not configured".
+          # The webhook only checks signatures here; nothing calls Stripe.
+          STRIPE_SECRET_KEY=sk_test_ci_loadtest STRIPE_WEBHOOK_SECRET=whsec_ci_loadtest npm run start -- --port 3100 > "$RUNNER_TEMP/server.log" 2>&1 &
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3100/ && break; sleep 2; done
           # Each result also becomes a note on the run, so it can be read without the full log.
           note() { printf '::%s title=%s::%s\n' "$1" "$2" "$(node -e 'process.stdout.write(require("fs").readFileSync(process.argv[1],"utf8").replace(/%/g,"%25").replace(/\r/g,"").replace(/\n/g,"%0A"))' "$3")"; }
