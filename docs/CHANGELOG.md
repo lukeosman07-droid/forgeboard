@@ -34,7 +34,10 @@ The public site is ready for people who've never heard of Forgeboard. The landin
   - The workspace switcher's spoken name now matches the name you see.
   - The link inside the Terms text is underlined.
   - The landing page's preview windows are one labelled picture to screen readers.
-- Result: all 20 public-page checks pass locally. The signed-in checks run in CI against its own database.
+  - The progress bars and the owner buttons now have spoken names that match what you see. Timeline bars are named by their task, then their dates.
+  - The workload grid's scroll box can be reached and scrolled with the keyboard. Loading placeholders are announced as loading.
+  - At 360 px, the workspace home, the project overview, the table and the RFI log no longer scroll sideways. Grids start as one column that can shrink, filter rows wrap, and wide tables scroll inside their own box.
+- Result: every check passes in CI (62 browser tests), public and signed-in, at both widths.
 
 **Performance**
 
@@ -44,7 +47,7 @@ The public site is ready for people who've never heard of Forgeboard. The landin
   - all 2,700 requests were refused correctly (401 or 400) with no server errors;
   - p95 was under 130 ms;
   - no AI call was made.
-- The load test also runs in CI.
+- The load test also runs in CI: every request refused correctly, p95 under 220 ms on every route.
 - Lighthouse (`scripts/lighthouse.mjs`, mobile and desktop) on a local production build:
 
   | Page | Mobile: performance | Mobile: accessibility | Desktop: performance | Desktop: accessibility | Best practices | SEO |
@@ -54,7 +57,8 @@ The public site is ready for people who've never heard of Forgeboard. The landin
   | `/help` | 98 | 100 | 100 | 100 | 100 | 100 |
   | `/help/rfi-log` | 97 | 100 | 100 | 100 | 100 | 100 |
 
-  CI also scores the signed-in demo project page and fails under 90.
+  CI also scores the signed-in demo project page and fails under 90. Its latest scores: performance 96 (mobile) and 100 (desktop), accessibility 100 on both. The project page scores 63 for SEO because it tells search engines not to index it, which is on purpose.
+- 500 tasks in CI, from opening the view to the first task's panel being open: Table was 2.9 s, so it now draws the first 30 rows of each section first and the rest straight after. Board and Timeline were already under 2 s. All three now pass the 2-second target in CI.
 
 **Operations**
 
