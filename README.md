@@ -49,6 +49,11 @@ Optional: `npm run seed:demo` creates or resets the demo account (`DEMO_EMAIL` /
 | `npm run test:db` | Database isolation tests. Needs a local Supabase (below). |
 | `npm run test:e2e` | Browser tests (Playwright) against the production build. Run `npm run build` first. |
 | `npm run seed:demo` | Create or reset the demo account |
+| `npm run load-test -- <url>` | Floods the AI and webhook routes with signed-out and forged requests; all must be refused fast. Local builds only. |
+| `npm run lighthouse -- <url> [paths]` | Lighthouse scores (mobile and desktop) for public pages; `--project` adds the demo project page. |
+| `node scripts/backup.mjs <label>` | Copies every table to `backups/` (git-ignored). Run before every migration. |
+
+Operating the live site (deploy, rollback, restore, rotating keys, disputes, deletion requests): [docs/RUNBOOK.md](docs/RUNBOOK.md). User help: `/help`.
 
 ## Tests
 

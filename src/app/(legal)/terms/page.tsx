@@ -33,7 +33,7 @@ export default function TermsPage() {
       <LegalSection title="3. Your content">
         <p>
           You own the projects, notes, tasks and other content you put into {site.name}. You give us permission to store
-          and process it only so we can run the service for you. See the <Link href="/privacy" className="text-orange-400 hover:text-orange-300">Privacy Policy</Link> for
+          and process it only so we can run the service for you. See the <Link href="/privacy" className="text-orange-400 underline underline-offset-4 hover:text-orange-300">Privacy Policy</Link> for
           the companies that process it on our behalf.
         </p>
       </LegalSection>

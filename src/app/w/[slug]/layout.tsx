@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import AppShell from "@/components/AppShell";
@@ -11,6 +12,9 @@ import { getWorkspace, listWorkspaces } from "@/lib/workspaces";
 // It loads the workspace and the viewer's role once; pages and client components
 // read them from the provider. Someone who isn't a member gets a 404, the same
 // as for a workspace that doesn't exist.
+// Workspace pages are private: keep them out of search results even if a link leaks.
+export const metadata: Metadata = { robots: { index: false, follow: false } };
+
 export default function WorkspaceLayout({ children, params }: LayoutProps<"/w/[slug]">) {
   return (
     <Suspense fallback={<ShellSkeleton />}>

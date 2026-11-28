@@ -73,7 +73,7 @@ export default function Attachments({
     >
       <div className="flex items-center justify-between">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-          Files {files.length > 0 && <span className="text-slate-600">({files.length})</span>}
+          Files {files.length > 0 && <span className="text-slate-500">({files.length})</span>}
         </h3>
         {canEdit && (
           <>

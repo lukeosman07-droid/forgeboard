@@ -42,7 +42,7 @@ export default function ErrorScreen({
           {homeLabel}
         </Link>
       </div>
-      {digest && <p className="mt-6 font-mono text-xs text-slate-600">Reference: {digest}</p>}
+      {digest && <p className="mt-6 font-mono text-xs text-slate-500">Reference: {digest}</p>}
     </div>
   );
 }

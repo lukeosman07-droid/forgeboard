@@ -27,6 +27,7 @@ export function AppWindow({
   const tabs = ["Overview", "Table", "Board", "Calendar", "Timeline", "Decisions & Risks", "RFIs", "Submittals", "Milestones & Reviews"];
   return (
     <div role="img" aria-label={label} className={`overflow-hidden rounded-xl border border-white/10 bg-[#0b1120] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)] ${className}`}>
+      <div aria-hidden>
       <div className="flex items-center gap-3 border-b border-white/[0.07] bg-white/[0.02] px-4 py-2.5">
         <div className="flex gap-1.5" aria-hidden>
           <span className="h-2.5 w-2.5 rounded-full bg-white/10" />
@@ -44,7 +45,8 @@ export function AppWindow({
           ))}
         </div>
       )}
-      <div aria-hidden>{children}</div>
+      {children}
+      </div>
     </div>
   );
 }
@@ -313,7 +315,7 @@ export function TimelinePreview() {
 const COMMENTS = [
   { title: "Show the bypass pumping connection on the mechanical plan", who: "Sam", disp: "Incorporate", pill: "bg-sky-500 text-slate-950", state: "To do" },
   { title: "Label the VFD bypass contactors on the one-line", who: "Dev", disp: "Incorporate", pill: "bg-sky-500 text-slate-950", state: "Done" },
-  { title: "Move the MCC to the north wall", who: "Maria", disp: "Rejected", pill: "bg-rose-500 text-white", state: "No room for required clearances" },
+  { title: "Move the MCC to the north wall", who: "Maria", disp: "Rejected", pill: "bg-rose-600 text-white", state: "No room for required clearances" },
   { title: "Consider a second wet well level transmitter", who: "Priya", disp: "Needs disposition", pill: "bg-slate-600 text-white", state: "" },
 ];
 
@@ -465,7 +467,7 @@ export function CapturePreview() {
         </ul>
         <div className="mt-3 flex items-center justify-between text-[11px]">
           <span className="text-slate-500">4 of 4 selected</span>
-          <span className="rounded-md bg-orange-500 px-2.5 py-1 font-semibold text-slate-950">Add 4 items</span>
+          <span className="rounded-md bg-orange-500 px-2.5 py-1 font-semibold text-slate-950">Save to project</span>
         </div>
       </div>
     </div>

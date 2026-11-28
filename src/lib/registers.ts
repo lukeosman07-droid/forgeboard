@@ -128,7 +128,7 @@ export const SUBMITTAL_ACTIONS: { id: SubmittalAction; label: string; short: str
   { id: "approved", label: "Approved", short: "Approved", pill: "bg-emerald-500 text-slate-950" },
   { id: "approved_as_noted", label: "Approved as noted", short: "Approved as noted", pill: "bg-teal-400 text-slate-950" },
   { id: "revise_resubmit", label: "Revise and resubmit", short: "Revise & resubmit", pill: "bg-amber-500 text-slate-950" },
-  { id: "rejected", label: "Rejected", short: "Rejected", pill: "bg-rose-500 text-white" },
+  { id: "rejected", label: "Rejected", short: "Rejected", pill: "bg-rose-600 text-white" },
 ];
 export const SUBMITTAL_ACTION = Object.fromEntries(SUBMITTAL_ACTIONS.map((a) => [a.id, a])) as Record<
   SubmittalAction,
@@ -139,7 +139,7 @@ export const DISPOSITIONS: { id: Disposition; label: string; pill: string }[] = 
   { id: "pending", label: "Needs disposition", pill: "bg-slate-600 text-white" },
   { id: "incorporate", label: "Incorporate", pill: "bg-sky-500 text-slate-950" },
   { id: "no_change", label: "Noted, no change", pill: "bg-emerald-500 text-slate-950" },
-  { id: "rejected", label: "Rejected", pill: "bg-rose-500 text-white" },
+  { id: "rejected", label: "Rejected", pill: "bg-rose-600 text-white" },
   { id: "deferred", label: "Deferred", pill: "bg-violet-500 text-white" },
 ];
 export const DISPOSITION = Object.fromEntries(DISPOSITIONS.map((d) => [d.id, d])) as Record<Disposition, (typeof DISPOSITIONS)[number]>;

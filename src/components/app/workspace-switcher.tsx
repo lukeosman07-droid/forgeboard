@@ -31,7 +31,6 @@ export default function WorkspaceSwitcher({ workspaces }: { workspaces: Workspac
             onClick={toggle}
             aria-haspopup="menu"
             aria-expanded={open}
-            aria-label={`Workspace: ${current.name}. Switch workspace`}
             className="flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left hover:bg-white/5"
           >
             <WorkspaceMark name={current.name} />
@@ -40,6 +39,7 @@ export default function WorkspaceSwitcher({ workspaces }: { workspaces: Workspac
               <span className="block truncate text-xs text-slate-500">
                 {PLAN_LABELS[current.plan]} · {ROLE_LABELS[current.role]}
               </span>
+              <span className="sr-only">, switch workspace</span>
             </span>
             <Icon name="chevron" className="h-4 w-4 shrink-0 rotate-90 text-slate-500" />
           </button>

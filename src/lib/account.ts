@@ -19,7 +19,13 @@ export function isDemoAccount(email: string | null | undefined) {
   return !!email && email.toLowerCase() === (process.env.DEMO_EMAIL ?? "demo@demo.com").toLowerCase();
 }
 
-/** The site's public address, without a trailing slash. Used in email links. */
+/**
+ * The site's public address, without a trailing slash. Used in email links,
+ * the sitemap and share previews. On Vercel it falls back to the production
+ * address when NEXT_PUBLIC_SITE_URL isn't set.
+ */
 export function siteUrl() {
-  return (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const url = process.env.NEXT_PUBLIC_SITE_URL || (vercel ? `https://${vercel}` : "http://localhost:3000");
+  return url.replace(/\/+$/, "");
 }

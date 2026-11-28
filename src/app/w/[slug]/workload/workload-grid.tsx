@@ -11,7 +11,7 @@ import { getWorkload } from "@/server/engineering";
 // Each cell counts open tasks; the red note is how many of them are late.
 
 const LEVEL: Record<ReturnType<typeof loadLevel>, string> = {
-  none: "text-slate-600",
+  none: "text-slate-500",
   light: "bg-emerald-500/10 text-emerald-200",
   medium: "bg-amber-500/15 text-amber-200",
   heavy: "bg-rose-500/20 text-rose-200",

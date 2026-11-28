@@ -2,6 +2,90 @@
 
 One entry per phase of [SPEC.md](SPEC.md): what shipped, what was skipped and why, and what still needs Luke.
 
+## Phase 6: Launch polish (Nov 28, 2026)
+
+The public site is ready for people who've never heard of Forgeboard. The landing page leads with the workflows instead of AI. There are ten help articles, linked from a new help menu in the app, plus search-engine files and a share image. Every public page passes an accessibility check with no serious problems and fits a 360 px phone. A 500-task project, the AI routes and the webhooks have been tested under load. A runbook covers running the live site.
+
+### Shipped
+
+**Landing page** (deployed Nov 28, before the rest of this phase)
+
+- Rebuilt around four workflows: RFIs and submittals, tasks and schedule, design reviews, and workload. Product previews are drawn from the demo project. AI appears once, in the documents section, with what it's used for and that customer text isn't used for training.
+- Sections animate in as they're scrolled to, with nothing hidden if JavaScript is off or the visitor prefers reduced motion.
+
+**Search engines and sharing**
+
+- `robots.txt` lets crawlers read the marketing and help pages and keeps them out of `/w/`, `/r/`, `/invite/`, `/api/`, `/auth/` and `/checkout/`. Workspace pages also say "noindex", in case a link leaks.
+- `sitemap.xml` lists the 8 public pages and the 10 help articles.
+- A share image (1200×630, the headline over the RFI log) shows when a link is posted to LinkedIn, Slack, Reddit or iMessage. Page titles, descriptions and canonical addresses are set.
+- `siteUrl()` falls back to Vercel's production address when `NEXT_PUBLIC_SITE_URL` isn't set, so the sitemap and share links are right without a custom domain.
+
+**Help**
+
+- `/help` and ten articles: set up your workspace; invite your team and guests; projects, views and templates; dependencies and conflicts; turn minutes into tasks; the RFI log; submittals; design reviews; plans and billing; export. Each one was checked against the code and the button names in the app.
+- A **?** button in the app's top bar lists every article (opening in a new tab), plus "Contact support". The footer links to Help.
+
+**Accessibility and small screens** (`tests/e2e/a11y.spec.ts`, using axe)
+
+- Checks 10 public pages, the 8 workspace pages and all 10 project views, at 1280 px and at 360 px. A page fails on any serious or critical WCAG 2.1 AA problem, or if it scrolls sideways on a 360 px screen.
+- Fixed what it found:
+  - The quiet grey text (Tailwind's slate-500) was 4.2:1 on the dark background, under the 4.5:1 AA needs. It's now #8090a6: 6.2:1 on the page, and 4.5:1 even on the lighter panels. The dimmer slate-600 text became slate-500.
+  - White text on the rose "Stuck" and "Rejected" pills, and on avatar initials, is now on darker shades.
+  - The workspace switcher's spoken name now matches the name you see.
+  - The link inside the Terms text is underlined.
+  - The landing page's preview windows are one labelled picture to screen readers.
+- Result: all 20 public-page checks pass locally. The signed-in checks run in CI against its own database.
+
+**Performance**
+
+- `tests/e2e/performance.spec.ts` creates a 500-task project. It times how long Table, Board and Timeline take until a task can be clicked open, and fails if any is over 2 seconds. Times go into the CI report.
+- The project page now reads tasks in pages of 1,000. Before, the API's 1,000-row limit would have silently left tasks off a bigger project.
+- `scripts/load-test.mjs` sends 300 requests per route, 25 at a time, to all six AI routes (signed out) and to the Stripe and inbound-email webhooks (no signature and forged signatures). On a local production build, with signatures actually checked:
+  - all 2,700 requests were refused correctly (401 or 400) with no server errors;
+  - p95 was under 130 ms;
+  - no AI call was made.
+- The load test also runs in CI.
+- Lighthouse (`scripts/lighthouse.mjs`, mobile and desktop) on a local production build:
+
+  | Page | Mobile: performance | Mobile: accessibility | Desktop: performance | Desktop: accessibility | Best practices | SEO |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | `/` | 97 | 100 | 100 | 100 | 100 | 100 |
+  | `/pricing` | 97 | 100 | 100 | 100 | 100 | 100 |
+  | `/help` | 98 | 100 | 100 | 100 | 100 | 100 |
+  | `/help/rfi-log` | 97 | 100 | 100 | 100 | 100 | 100 |
+
+  CI also scores the signed-in demo project page and fails under 90.
+
+**Operations**
+
+- [docs/RUNBOOK.md](RUNBOOK.md):
+  - deploy, with and without a migration;
+  - roll back code and migrations;
+  - restore from a backup;
+  - rotate each key;
+  - handle a Stripe dispute;
+  - delete a customer's data on request;
+  - weekly checks.
+- `scripts/backup.mjs` copies every table (found automatically, so new tables are included) and the account list to `backups/`. Run on Nov 28: 29 tables, 9 accounts.
+
+### Skipped or deferred
+
+- **Files of deleted workspaces stay in Storage.** Deleting a workspace, project or account removes the database rows but not the uploaded files. Until that's automated, the runbook's deletion steps include removing the folder by hand. Automatic cleanup is a decision for Luke (below).
+- **Content-Security-Policy still allows inline scripts.** A per-request nonce would remove `'unsafe-inline'`, but every page would then render on each request. The landing, pricing and help pages would lose their static rendering and their Lighthouse speed. Inline scripts are only Next.js's own bootstrapping, and every other source is still restricted, so it stays as is.
+- **The signed-in Lighthouse and accessibility checks ran only in CI.** This machine has no Docker for a local database, and the local app points at the live database.
+- **No load test with real AI calls.** It would spend real AI runs and money. The 30-runs-per-person-per-hour limit and the monthly plan limits are covered by the database tests.
+- **The live demo has no Phase 5 sample data.** The backup shows 0 RFIs, submittals and reviews on the live database: `npm run seed:demo` hasn't been run against it since Phase 5. Run it to show the registers to visitors.
+
+### Decisions for Luke
+
+- **Automatic removal of deleted files (recommended).** A daily sweep would delete Storage folders whose workspace or project no longer exists, and the workspace's files would be removed as soon as it's deleted. This permanently deletes files, so it waits for your yes.
+- Help articles live in code (`src/lib/help.ts`) rather than a CMS, so a feature change and its help change go out in one commit.
+- The grey text is lighter everywhere (#8090a6 instead of #64748b), to meet AA without redesigning each page.
+
+### Still needs Luke
+
+- Everything in SPEC section 10, the launch checklist. Phase 6's acceptance includes "every item in section 10 is checked", and those items need your accounts, money or judgment: a company, a lawyer for the Terms and Privacy Policy, a domain, live Stripe, a paid Supabase plan, rotating the demo password, the Penn State IP question and the rest.
+
 ## Phase 5: Engineering depth (Nov 27, 2026)
 
 Projects now have RFI and submittal registers, milestones and design reviews, and tasks can wait on each other. Change a date and anything that waits on it is flagged right away. Tasks can be filtered, sorted and saved as named views you can link to. A workload page shows who has what due each week. There are four new built-in templates, and you can save any project as a template. Two new AI helpers draft an RFI from a highlighted question and check a submittal against a spec section.

@@ -11,6 +11,7 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
       { label: "Design reviews", href: "/#reviews" },
       { label: "Workload", href: "/#workload" },
       { label: "Pricing", href: "/pricing" },
+      { label: "Help", href: "/help" },
     ],
   },
   {

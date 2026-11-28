@@ -116,7 +116,7 @@ export default function SubmittalsView({
                       {s.title}
                     </button>
                   </td>
-                  <td className="px-2 py-2 text-slate-300">{s.reviewer ?? <span className="text-slate-600">–</span>}</td>
+                  <td className="px-2 py-2 text-slate-300">{s.reviewer ?? <span className="text-slate-500">–</span>}</td>
                   <td className={`whitespace-nowrap px-2 py-2 ${submittalOverdue(s, today) ? "font-semibold text-red-400" : "text-slate-300"}`}>
                     {s.due_on ? formatDate(s.due_on) : "–"}
                   </td>

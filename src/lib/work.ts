@@ -5,7 +5,7 @@ import type { Item, ItemStatus, Priority, ProjectColor, Task } from "./types";
 export const STATUSES: { id: ItemStatus; label: string; pill: string; dot: string; column: string }[] = [
   { id: "open", label: "To do", pill: "bg-slate-500/80 text-white", dot: "bg-slate-400", column: "border-t-slate-400" },
   { id: "in_progress", label: "Working on it", pill: "bg-amber-500 text-slate-950", dot: "bg-amber-400", column: "border-t-amber-400" },
-  { id: "stuck", label: "Stuck", pill: "bg-rose-500 text-white", dot: "bg-rose-500", column: "border-t-rose-500" },
+  { id: "stuck", label: "Stuck", pill: "bg-rose-600 text-white", dot: "bg-rose-500", column: "border-t-rose-500" },
   { id: "done", label: "Done", pill: "bg-emerald-500 text-slate-950", dot: "bg-emerald-400", column: "border-t-emerald-400" },
 ];
 
@@ -46,14 +46,14 @@ export function colorOf(color: string | null | undefined) {
 }
 
 const AVATAR_COLORS = [
-  "bg-sky-600",
-  "bg-violet-600",
-  "bg-emerald-600",
-  "bg-pink-600",
-  "bg-amber-600",
-  "bg-teal-600",
-  "bg-indigo-600",
-  "bg-rose-600",
+  "bg-sky-700",
+  "bg-violet-700",
+  "bg-emerald-700",
+  "bg-pink-700",
+  "bg-amber-700",
+  "bg-teal-700",
+  "bg-indigo-700",
+  "bg-rose-700",
 ];
 
 export function avatarColor(name: string) {

@@ -438,7 +438,7 @@ function TaskRow({
             </span>
           </>
         ) : (
-          <span className="text-xs text-slate-600">–</span>
+          <span className="text-xs text-slate-500">–</span>
         )}
       </div>
     </div>

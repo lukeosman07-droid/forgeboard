@@ -21,6 +21,24 @@ export default function ProjectPage({ params, searchParams }: PageProps<"/w/[slu
   );
 }
 
+// The API returns at most 1,000 rows a request, so a big project is read in pages.
+const PAGE = 1000;
+async function allItems(supabase: NonNullable<Awaited<ReturnType<typeof createClient>>>, projectId: string) {
+  const rows: Item[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const { data } = await supabase
+      .from("items")
+      .select(TASK_SELECT)
+      .eq("project_id", projectId)
+      .order("position")
+      .order("created_at")
+      .order("id")
+      .range(from, from + PAGE - 1);
+    rows.push(...((data ?? []) as Item[]));
+    if (!data || data.length < PAGE) return rows;
+  }
+}
+
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 async function ProjectLoader({
@@ -43,7 +61,7 @@ async function ProjectLoader({
   const [projectResult, sectionsResult, itemsResult, notesResult, sharedResult] = await Promise.all([
     supabase.from("projects").select("*").eq("id", id).maybeSingle<Project>(),
     supabase.from("sections").select("*").eq("project_id", id).order("position").overrideTypes<Section[], { merge: false }>(),
-    supabase.from("items").select(TASK_SELECT).eq("project_id", id).order("position").order("created_at"),
+    allItems(supabase, id),
     supabase
       .from("documents")
       .select("*")
@@ -69,7 +87,7 @@ async function ProjectLoader({
 
   if (!projectResult.data || projectResult.data.workspace_id !== access.workspace.id) notFound();
 
-  const all = withCurrentNames(((itemsResult.data ?? []) as Item[]).map(toTask), access.people);
+  const all = withCurrentNames(itemsResult.map(toTask), access.people);
   const view = typeof query.view === "string" && (VIEW_IDS as readonly string[]).includes(query.view) ? (query.view as ViewId) : "table";
   const taskParam = typeof query.task === "string" && UUID.test(query.task) ? query.task : null;
   const registerParam = [query.rfi, query.submittal].find((v): v is string => typeof v === "string" && UUID.test(v)) ?? null;

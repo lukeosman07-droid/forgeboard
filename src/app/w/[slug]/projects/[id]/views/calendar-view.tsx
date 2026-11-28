@@ -94,7 +94,7 @@ export default function CalendarView({ project, sections, tasks }: { project: Pr
                   <div className="mb-1 flex items-center justify-between">
                     <span
                       className={`grid h-6 min-w-6 place-items-center rounded-full px-1 text-xs ${
-                        isToday ? "bg-orange-500 font-bold text-slate-950" : inMonth ? "text-slate-300" : "text-slate-600"
+                        isToday ? "bg-orange-500 font-bold text-slate-950" : inMonth ? "text-slate-300" : "text-slate-500"
                       }`}
                     >
                       {Number(day.slice(8))}

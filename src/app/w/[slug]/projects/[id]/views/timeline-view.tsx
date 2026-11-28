@@ -260,11 +260,11 @@ export default function TimelineView({ sections, tasks, sorted = false }: { proj
                           <span data-handle="end" className="absolute inset-y-0 right-0 w-2 cursor-ew-resize bg-black/20 opacity-0 group-hover:opacity-100" />
                         </div>
                       ) : dated ? (
-                        <span className="absolute left-2 top-2.5 text-xs text-slate-600">
+                        <span className="absolute left-2 top-2.5 text-xs text-slate-500">
                           {from > end ? "Later →" : "← Earlier"}
                         </span>
                       ) : (
-                        <span className="absolute left-2 top-2.5 text-xs text-slate-600">No dates</span>
+                        <span className="absolute left-2 top-2.5 text-xs text-slate-500">No dates</span>
                       )}
                     </div>
                   </div>

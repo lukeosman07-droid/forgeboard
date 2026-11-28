@@ -5,6 +5,13 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Tailwind's slate-500 (#64748b) is 4.2:1 on our background, under the 4.5:1
+   WCAG AA needs for small text. This one is 6.2:1 on slate-950 and 4.5:1 even
+   on slate-800, and still reads as the quiet grey below slate-400. */
+@theme {
+  --color-slate-500: #8090a6;
+}
+
 html {
   scroll-behavior: smooth;
   /* Keep anchored sections from hiding under the sticky navbar */

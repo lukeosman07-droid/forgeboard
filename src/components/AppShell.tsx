@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import CommandPalette from "@/components/app/command-palette";
+import HelpMenu from "@/components/app/help-menu";
 import NotificationBell from "@/components/app/notification-bell";
 import SidebarFrame, { MainNav, MainNavLinks } from "@/components/app/sidebar";
 import SidebarProjects, { SidebarProjectsFallback } from "@/components/app/sidebar-projects";
@@ -51,6 +52,7 @@ export default function AppShell({
         <>
           <CommandPalette />
           <div className="flex items-center gap-2">
+            <HelpMenu />
             <NotificationBell />
             <PlanBadge slug={workspace.slug} plan={plan} />
           </div>
