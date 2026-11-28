@@ -34,7 +34,7 @@ export default function InboxSource({ projectId, onPick }: { projectId: string; 
       if (result.inbox) setInbox(result.inbox);
     });
 
-  if (!inbox || !emails) return <div className="h-32 animate-pulse rounded-xl bg-white/5" aria-label="Loading the inbox" />;
+  if (!inbox || !emails) return <div className="h-32 animate-pulse rounded-xl bg-white/5" role="status" aria-label="Loading the inbox" />;
 
   return (
     <div className="space-y-4">

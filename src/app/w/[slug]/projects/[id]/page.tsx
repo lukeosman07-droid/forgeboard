@@ -129,7 +129,7 @@ async function ProjectLoader({
 
 function ProjectSkeleton() {
   return (
-    <div className="animate-pulse space-y-6" aria-label="Loading project">
+    <div className="animate-pulse space-y-6" role="status" aria-label="Loading project">
       <div className="h-9 w-80 rounded bg-white/5" />
       <div className="h-10 w-full max-w-xl rounded bg-white/5" />
       <div className="h-96 rounded-2xl bg-white/5" />

@@ -15,7 +15,7 @@ export default function WorkspaceHomePage({ params }: PageProps<"/w/[slug]">) {
 
 function DashboardSkeleton() {
   return (
-    <div className="animate-pulse space-y-6" aria-label="Loading your dashboard">
+    <div className="animate-pulse space-y-6" role="status" aria-label="Loading your dashboard">
       <div className="h-8 w-64 rounded bg-white/5" />
       <div className="h-24 rounded-2xl bg-white/5" />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
