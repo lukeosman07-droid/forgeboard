@@ -100,8 +100,17 @@ jobs:
           # A throwaway Stripe secret so forged webhooks are checked, not refused as "not configured".
           STRIPE_WEBHOOK_SECRET=whsec_ci_loadtest npm run start -- --port 3100 > "$RUNNER_TEMP/server.log" 2>&1 &
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3100/ && break; sleep 2; done
-          npm run load-test -- http://localhost:3100
-          npm run lighthouse -- http://localhost:3100 / /help --project
+          # Each result also becomes a note on the run, so it can be read without the full log.
+          note() { printf '::%s title=%s::%s\n' "$1" "$2" "$(node -e 'process.stdout.write(require("fs").readFileSync(process.argv[1],"utf8").replace(/%/g,"%25").replace(/\r/g,"").replace(/\n/g,"%0A"))' "$3")"; }
+          status=0
+          npm run load-test -- http://localhost:3100 > "$RUNNER_TEMP/load.log" 2>&1 || status=1
+          cat "$RUNNER_TEMP/load.log"
+          note "$([ $status = 0 ] && echo notice || echo error)" "Load test" "$RUNNER_TEMP/load.log"
+          lstatus=0
+          npm run lighthouse -- http://localhost:3100 / /help --project > "$RUNNER_TEMP/lighthouse.log" 2>&1 || lstatus=1
+          cat "$RUNNER_TEMP/lighthouse.log"
+          note "$([ $lstatus = 0 ] && echo notice || echo error)" "Lighthouse" "$RUNNER_TEMP/lighthouse.log"
+          if [ $status != 0 ] || [ $lstatus != 0 ]; then tail -n 40 "$RUNNER_TEMP/server.log" > "$RUNNER_TEMP/server-tail.log"; note error "Server log" "$RUNNER_TEMP/server-tail.log"; exit 1; fi
 
       - name: Keep the browser test report when something fails
         if: failure()
