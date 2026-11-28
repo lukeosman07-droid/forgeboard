@@ -77,7 +77,7 @@ async function Shell({ params, children }: { params: Promise<{ slug: string }>; 
 
 function ShellSkeleton() {
   return (
-    <div className="flex min-h-screen flex-1" aria-label="Loading your workspace">
+    <div className="flex min-h-screen flex-1" role="status" aria-label="Loading your workspace">
       <div className="hidden w-64 shrink-0 border-r border-white/10 p-4 lg:block">
         <div className="h-8 w-36 animate-pulse rounded bg-white/5" />
         <div className="mt-8 space-y-3">

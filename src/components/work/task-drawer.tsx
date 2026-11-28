@@ -142,7 +142,7 @@ export default function TaskDrawer({
         {detail === "missing" ? (
           <p className="p-6 text-slate-400">This task no longer exists.</p>
         ) : !task ? (
-          <div className="space-y-4 p-6" aria-label="Loading task">
+          <div className="space-y-4 p-6" role="status" aria-label="Loading task">
             <div className="h-8 w-3/4 animate-pulse rounded bg-white/5" />
             <div className="h-40 animate-pulse rounded-xl bg-white/5" />
           </div>
