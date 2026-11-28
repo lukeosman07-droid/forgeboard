@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { startTransition, useEffect, useState, useTransition } from "react";
 import AssigneePicker from "@/components/work/assignee-picker";
 import { createSection, deleteSection, renameSection } from "@/server/tasks";
 import { useTaskStore } from "@/components/work/task-store";
@@ -20,6 +20,10 @@ import type { Project, Section, Task } from "@/lib/types";
 import { byPosition, isOverdue, positionBetween } from "@/lib/work";
 
 // Spreadsheet-style view: tasks grouped by section, every cell editable in place.
+
+// Rows drawn on first paint per section. The rest follow straight after, in a
+// transition, so a big project can be clicked before every row is on screen.
+const FIRST_ROWS = 30;
 
 export const GROUP_COLORS = [
   { bar: "bg-sky-500", text: "text-sky-400", border: "border-t-sky-500" },
@@ -127,6 +131,13 @@ function GroupTable({
   const { add } = useTaskStore();
   const [collapsed, setCollapsed] = useState(false);
   const [draft, setDraft] = useState("");
+  const [allRows, setAllRows] = useState(group.tasks.length <= FIRST_ROWS);
+  useEffect(() => {
+    if (allRows) return;
+    const id = setTimeout(() => startTransition(() => setAllRows(true)), 0);
+    return () => clearTimeout(id);
+  }, [allRows]);
+  const rows = allRows ? group.tasks : group.tasks.slice(0, FIRST_ROWS);
   const done = group.tasks.filter((t) => t.status === "done").length;
 
   return (
@@ -146,7 +157,7 @@ function GroupTable({
               <div className="py-2 text-center">Subtasks</div>
             </div>
 
-            {group.tasks.map((task) => (
+            {rows.map((task) => (
               <TaskRow
                 key={task.id}
                 task={task}
