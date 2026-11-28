@@ -32,9 +32,7 @@ async function expectNoSidewaysScroll(page: Page, name: string) {
       `<${el.tagName.toLowerCase()} class="${(el.getAttribute("class") ?? "").slice(0, 90)}"> right=${Math.round(el.getBoundingClientRect().right)} "${(el.textContent ?? "").trim().slice(0, 40)}"`;
     return { overflow: document.documentElement.scrollWidth - width, culprits: leaves.slice(0, 6).map(describe) };
   });
-  expect.soft(overflow, `${name}: page is ${overflow}px wider than a 360px screen. Sticking out:
-${culprits.join("
-")}`).toBeLessThanOrEqual(0);
+  expect.soft(overflow, `${name}: page is ${overflow}px wider than a 360px screen. Sticking out:\n${culprits.join("\n")}`).toBeLessThanOrEqual(0);
 }
 
 /** Scrolls through the page so on-scroll animations finish before axe checks contrast. */
