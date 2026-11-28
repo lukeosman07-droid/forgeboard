@@ -2,6 +2,7 @@
 
 import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { removeProjectFiles } from "./cleanup";
 import { Id, NewProjectSchema, ProjectPatchSchema, firstIssue, type ActionResult, type NewProjectInput, type ProjectPatch } from "./schemas";
 import { NO_ACCESS, isDenied, refused, rpcMessage, session, workspaceFor } from "./session";
 
@@ -108,6 +109,7 @@ export async function deleteProject(slug: string, projectId: string): Promise<Ac
   const result = await supabase.from("projects").delete().eq("id", projectId).eq("workspace_id", workspace.id).select("id");
   if (result.error) return { error: "Couldn't delete the project." };
   if (!result.data?.length) return { error: "Only an admin or the person who created this project can delete it." };
+  await removeProjectFiles(workspace.id, projectId);
 
   // Re-render the workspace layout too, so the sidebar drops the deleted project.
   revalidatePath(`/w/${workspace.slug}`, "layout");

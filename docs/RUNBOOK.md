@@ -71,7 +71,7 @@ There are no automatic "down" migrations.
 3. Triggers run on insert: some fields (such as `workspace_id` and RFI numbers) are set by the database, and new activity rows and notifications may be created. Check the restored workspace in the app before telling the customer it's back.
 4. Sign-in accounts can't be restored from the file (passwords aren't in it). A deleted person signs up again with the same email and is re-added to the workspace.
 
-**Uploaded files are not in any of these backups.** They're in the Storage bucket `attachments`. Supabase doesn't back up Storage. Until there's a separate copy, a deleted file is gone.
+**Uploaded files are not in any of these backups.** They're in the Storage bucket `attachments`. Supabase doesn't back up Storage. Until there's a separate copy, a deleted file is gone, and so are the files of a deleted workspace or project: restoring its rows brings back the file list, but the files themselves won't open.
 
 Practise a restore once on a local database before the first paying customer, and time it (launch checklist).
 
@@ -135,7 +135,7 @@ Customers can delete their own data: the owner deletes the workspace (Settings �
    commit;
    ```
    This removes its projects, tasks, comments, documents, registers, members and activity.
-6. **Delete its files.** Database deletion doesn't remove uploaded files. Supabase → Storage → `attachments` → open the folder named with the workspace ID → select all → Delete. Deleting a single project leaves a folder named with the project ID inside the workspace folder; delete that the same way.
+6. **Check its files are gone.** Deleting a workspace or project through the app removes its uploaded files straight away. Deleting it in the SQL Editor doesn't, but the daily job removes them within a day. To do it now: Supabase → Storage → `attachments` → the folder named with the workspace ID (a project is a folder named with its ID inside that) → select all → Delete.
 7. **Delete the account** (when asked): Supabase → Authentication → Users → find the email → Delete user. Their past actions in other workspaces stay, showing as "Former member".
 8. **Elsewhere:**
    - Stripe: Customers → the customer → Delete customer. Stripe keeps payment records it's legally required to keep.
@@ -148,6 +148,6 @@ Customers can delete their own data: the owner deletes the workspace (Settings �
 
 ## 7. Other routine checks
 
-- **The daily job.** Vercel → Project → Logs, filtered to `/api/cron/daily`, once a week. It returns counts of emails sent, digests, trial warnings, weekly reports and stale uploads removed.
+- **The daily job.** Vercel → Project → Logs, filtered to `/api/cron/daily`, once a week. It returns counts of emails sent, digests, trial warnings, weekly reports, stale uploads removed and `orphanedFiles` (files of deleted workspaces and projects removed). It only removes a folder whose workspace or project the database confirms is gone, and at most 200 folders a run.
 - **AI spend.** Anthropic Console → Usage. Keep the monthly spending limit set (launch checklist).
 - **Load test and Lighthouse** run in CI on every push. To run them yourself against a local production build, see the top of `scripts/load-test.mjs` and `scripts/lighthouse.mjs`. Don't load test the live site.

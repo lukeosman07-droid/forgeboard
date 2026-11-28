@@ -1,6 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
-import { removeStaleUploads } from "@/server/cleanup";
+import { removeOrphanedFiles, removeStaleUploads } from "@/server/cleanup";
 import { deliverNotificationEmails, sendDueDigests, sendTrialWarnings } from "@/server/deliver";
 import { sendWeeklyReports } from "@/server/weekly-reports";
 
@@ -11,7 +11,8 @@ export const maxDuration = 300;
 // Vercel Cron calls this once a day with "Authorization: Bearer $CRON_SECRET".
 // It sends any notification emails still queued, the due-date digests and the
 // trial-ending warnings; on Mondays (UTC) the weekly AI reports; and it clears
-// out uploads that never finished. Each job records what it did, so a second
+// out uploads that never finished and the files of deleted workspaces and
+// projects. Each job records what it did, so a second
 // run on the same day sends nothing new.
 //
 // Vercel Hobby runs crons once a day, so by default every digest goes out on
@@ -36,5 +37,6 @@ export async function GET(request: NextRequest) {
   const trialWarnings = await sendTrialWarnings(now);
   const weeklyReports = await sendWeeklyReports(now);
   const staleUploads = await removeStaleUploads(now);
-  return NextResponse.json({ notifications, digests, trialWarnings, weeklyReports, staleUploads });
+  const orphanedFiles = await removeOrphanedFiles();
+  return NextResponse.json({ notifications, digests, trialWarnings, weeklyReports, staleUploads, orphanedFiles });
 }

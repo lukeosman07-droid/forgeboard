@@ -7,6 +7,7 @@ import { syncSubscription } from "@/lib/billing/stripe-sync";
 import { getStripe } from "@/lib/stripe";
 import { workspaceUrl } from "@/lib/workspaces";
 import { cancelSubscriptionNow, hasLiveSubscription, loadOwnedWorkspace } from "./billing";
+import { removeWorkspaceFiles } from "./cleanup";
 import { createProject } from "./projects";
 import { Slug, WorkspaceName, firstIssue, type ActionResult } from "./schemas";
 import { refused, rpcMessage, session, workspaceFor } from "./session";
@@ -108,6 +109,7 @@ export async function deleteWorkspace(slug: string, confirmName: string): Promis
   const { supabase } = await session();
   const { error } = await supabase.rpc("delete_workspace", { p_workspace: workspace.id, p_confirm_name: name.data });
   if (error) return { error: rpcMessage(error, "Couldn't delete the workspace. Please try again.") };
+  await removeWorkspaceFiles(workspace.id);
 
   redirect(await workspaceUrl());
 }

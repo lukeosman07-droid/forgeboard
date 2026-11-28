@@ -62,6 +62,8 @@ The public site is ready for people who've never heard of Forgeboard. The landin
 
 **Operations**
 
+- Deleting a workspace or project now removes its uploaded files too. Before, only the database rows went and the files stayed in Storage. The daily job also removes any files left by workspaces and projects that no longer exist, for example ones deleted by hand in the SQL Editor or by deleting an account. It only touches folders whose workspace or project the database confirms is gone, at most 200 a day. `tests/e2e/cleanup.spec.ts` checks both, and that other projects' files stay.
+
 - [docs/RUNBOOK.md](RUNBOOK.md):
   - deploy, with and without a migration;
   - roll back code and migrations;
@@ -74,7 +76,6 @@ The public site is ready for people who've never heard of Forgeboard. The landin
 
 ### Skipped or deferred
 
-- **Files of deleted workspaces stay in Storage.** Deleting a workspace, project or account removes the database rows but not the uploaded files. Until that's automated, the runbook's deletion steps include removing the folder by hand. Automatic cleanup is a decision for Luke (below).
 - **Content-Security-Policy still allows inline scripts.** A per-request nonce would remove `'unsafe-inline'`, but every page would then render on each request. The landing, pricing and help pages would lose their static rendering and their Lighthouse speed. Inline scripts are only Next.js's own bootstrapping, and every other source is still restricted, so it stays as is.
 - **The signed-in Lighthouse and accessibility checks ran only in CI.** This machine has no Docker for a local database, and the local app points at the live database.
 - **No load test with real AI calls.** It would spend real AI runs and money. The 30-runs-per-person-per-hour limit and the monthly plan limits are covered by the database tests.
@@ -82,7 +83,6 @@ The public site is ready for people who've never heard of Forgeboard. The landin
 
 ### Decisions for Luke
 
-- **Automatic removal of deleted files (recommended).** A daily sweep would delete Storage folders whose workspace or project no longer exists, and the workspace's files would be removed as soon as it's deleted. This permanently deletes files, so it waits for your yes.
 - Help articles live in code (`src/lib/help.ts`) rather than a CMS, so a feature change and its help change go out in one commit.
 - The grey text is lighter everywhere (#8090a6 instead of #64748b), to meet AA without redesigning each page.
 
