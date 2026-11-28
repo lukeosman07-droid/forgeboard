@@ -298,10 +298,18 @@ export function DateField({
   );
 }
 
-export function ProgressBar({ done, total, className = "" }: { done: number; total: number; className?: string }) {
+export function ProgressBar({ done, total, className = "", label = "Subtasks done" }: { done: number; total: number; className?: string; label?: string }) {
   const pct = total ? Math.round((done / total) * 100) : 0;
   return (
-    <div className={`h-1.5 overflow-hidden rounded-full bg-white/10 ${className}`} role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+    <div
+      className={`h-1.5 overflow-hidden rounded-full bg-white/10 ${className}`}
+      role="progressbar"
+      aria-label={label}
+      aria-valuenow={pct}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuetext={`${done} of ${total}`}
+    >
       <div className="h-full rounded-full bg-emerald-400 transition-all" style={{ width: `${pct}%` }} />
     </div>
   );

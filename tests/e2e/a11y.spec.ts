@@ -11,12 +11,30 @@ async function expectAccessible(page: Page, name: string) {
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   const bad = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   const report = bad.map((v) => `${v.id} (${v.impact}): ${v.help}\n${v.nodes.slice(0, 5).map((n) => `    ${n.target.join(" ")}`).join("\n")}`);
-  expect(report, `${name}: axe violations`).toEqual([]);
+  // Soft, so one run lists every page's problems instead of stopping at the first.
+  expect.soft(report, `${name}: axe violations`).toEqual([]);
 }
 
 async function expectNoSidewaysScroll(page: Page, name: string) {
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  expect(overflow, `${name}: page is ${overflow}px wider than a 360px screen`).toBeLessThanOrEqual(0);
+  const { overflow, culprits } = await page.evaluate(() => {
+    const width = document.documentElement.clientWidth;
+    // The deepest elements that stick out past the screen, outside any box that scrolls on its own.
+    const scrolls = (el: Element | null): boolean => {
+      for (let p = el?.parentElement; p; p = p.parentElement) {
+        const o = getComputedStyle(p).overflowX;
+        if (o === "auto" || o === "scroll" || o === "hidden" || o === "clip") return true;
+      }
+      return false;
+    };
+    const wide = [...document.body.querySelectorAll("*")].filter((el) => el.getBoundingClientRect().right > width + 1 && !scrolls(el));
+    const leaves = wide.filter((el) => !wide.some((other) => other !== el && el.contains(other)));
+    const describe = (el: Element) =>
+      `<${el.tagName.toLowerCase()} class="${(el.getAttribute("class") ?? "").slice(0, 90)}"> right=${Math.round(el.getBoundingClientRect().right)} "${(el.textContent ?? "").trim().slice(0, 40)}"`;
+    return { overflow: document.documentElement.scrollWidth - width, culprits: leaves.slice(0, 6).map(describe) };
+  });
+  expect.soft(overflow, `${name}: page is ${overflow}px wider than a 360px screen. Sticking out:
+${culprits.join("
+")}`).toBeLessThanOrEqual(0);
 }
 
 /** Scrolls through the page so on-scroll animations finish before axe checks contrast. */

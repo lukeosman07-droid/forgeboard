@@ -78,11 +78,19 @@ async function timeToInteractive(page: Page, view: string, firstTask: () => Retu
   const start = Date.now();
   await page.goto(`/w/${slug}/projects/${projectId}?view=${view}`);
   const drawer = page.getByRole("dialog", { name: "Task details" });
-  await expect(async () => {
-    await firstTask().click({ timeout: 1_000 });
-    await expect(drawer).toBeVisible({ timeout: 500 });
-  }).toPass({ timeout: 20_000, intervals: [50, 100, 200] });
-  return Date.now() - start;
+  // Click until the panel opens: a click before the page is interactive does
+  // nothing. Once a click has landed, don't click again (the panel covers the list).
+  const deadline = start + 20_000;
+  while (!(await drawer.isVisible())) {
+    if (Date.now() > deadline) throw new Error(`${view}: the task panel never opened`);
+    await firstTask()
+      .click({ timeout: 1_000 })
+      .catch(() => {});
+    await drawer.waitFor({ state: "visible", timeout: 300 }).catch(() => {});
+  }
+  const ms = Date.now() - start;
+  await page.keyboard.press("Escape");
+  return ms;
 }
 
 test(`a ${TASKS}-task project is interactive in under 2 seconds`, async ({ page }) => {

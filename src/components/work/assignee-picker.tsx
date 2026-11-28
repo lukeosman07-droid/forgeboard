@@ -32,7 +32,9 @@ export default function AssigneePicker({
 
   const face = (
     <>
-      <Avatar name={assignee} />
+      <span aria-hidden className="contents">
+        <Avatar name={assignee} />
+      </span>
       {assignee ? (
         <span className="truncate text-slate-200">{assignee}</span>
       ) : (
@@ -62,7 +64,6 @@ export default function AssigneePicker({
             setText("");
             toggle(e);
           }}
-          aria-label={`Owner: ${assignee ?? "unassigned"}. Change owner`}
           className={
             variant === "cell"
               ? "flex h-full w-full items-center justify-center gap-2 px-2 text-xs hover:bg-white/5"
@@ -70,6 +71,8 @@ export default function AssigneePicker({
           }
         >
           {face}
+          {/* The name comes from the visible text, so voice control matches what people see. */}
+          <span className="sr-only">{assignee ? ", change owner" : variant === "cell" ? "Add owner" : ""}</span>
         </button>
       )}
     >
