@@ -53,7 +53,7 @@ export default function SubmittalsView({
               <Icon name="plus" /> New submittal
             </button>
           )}
-          <div className="flex gap-1 rounded-lg border border-white/10 p-1" role="group" aria-label="Filter submittals">
+          <div className="flex flex-wrap gap-1 rounded-lg border border-white/10 p-1" role="group" aria-label="Filter submittals">
             {(
               [
                 ["all", "All"],
@@ -94,7 +94,7 @@ export default function SubmittalsView({
           No submittals yet. Log shop drawings, product data and samples as they come in.
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-white/10">
+        <div className="relative overflow-x-auto rounded-xl border border-white/10">
           <table className="w-full min-w-[860px] text-sm">
             <thead className="bg-slate-900/80 text-left text-xs font-medium text-slate-400">
               <tr>
@@ -165,7 +165,7 @@ function NewSubmittal({ projectId, onDone }: { projectId: string; onDone: (id?: 
         });
       }}
     >
-      <div className="grid gap-3 sm:grid-cols-[8rem_1fr]">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-[8rem_1fr]">
         <label className="block">
           <span className={label}>Spec section</span>
           <input value={spec} onChange={(e) => setSpec(e.target.value)} maxLength={60} placeholder="23 34 00" aria-label="Spec section" className={input} />
@@ -175,7 +175,7 @@ function NewSubmittal({ projectId, onDone }: { projectId: string; onDone: (id?: 
           <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={300} required placeholder="Rooftop unit product data" aria-label="Submittal title" className={input} />
         </label>
       </div>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <label className="block">
           <span className={label}>From</span>
           <input value={from} onChange={(e) => setFrom(e.target.value)} maxLength={200} placeholder="Contractor or supplier" aria-label="Submitted by" className={input} />
@@ -272,7 +272,7 @@ function SubmittalPanel({ submittalId, listSubmittal, registers, onClose }: { su
       <div className="space-y-5">
         <ErrorNote error={error} />
         <fieldset disabled={!editable} className="m-0 min-w-0 space-y-4 border-0 p-0">
-          <div className="grid gap-3 sm:grid-cols-[8rem_1fr]">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-[8rem_1fr]">
             <label className="block">
               <span className={label}>Spec section</span>
               <BlurField ariaLabel="Spec section" value={s.spec_section ?? ""} maxLength={60} onSave={(v) => save({ spec_section: v || null })} />
@@ -282,7 +282,7 @@ function SubmittalPanel({ submittalId, listSubmittal, registers, onClose }: { su
               <BlurField ariaLabel="Title" value={s.title} maxLength={300} onSave={(title) => title && save({ title })} />
             </label>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="block">
               <span className={label}>From</span>
               <BlurField ariaLabel="From" value={s.submitted_by ?? ""} maxLength={200} onSave={(v) => save({ submitted_by: v || null })} />

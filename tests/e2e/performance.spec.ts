@@ -100,9 +100,10 @@ test(`a ${TASKS}-task project is interactive in under 2 seconds`, async ({ page 
   await expect(page.getByRole("button", { name: /^Task 001/ })).toBeVisible({ timeout: 20_000 });
 
   const times: Record<string, number> = {};
-  times.table = await timeToInteractive(page, "table", () => page.getByRole("button", { name: /^Task 001/ }));
-  times.board = await timeToInteractive(page, "board", () => page.getByRole("button", { name: /^Task 001/ }).first());
-  times.timeline = await timeToInteractive(page, "timeline", () => page.getByRole("button", { name: /^Task 001/ }).first());
+  for (const view of ["table", "board", "timeline"]) {
+    times[view] = await timeToInteractive(page, view, () => page.getByRole("button", { name: /^Task 001/ }).first());
+    console.log(`Time to interactive, ${view}: ${times[view]} ms`);
+  }
 
   // Every task is on the page, none dropped.
   await page.goto(`/w/${slug}/projects/${projectId}?view=table`);
@@ -110,5 +111,5 @@ test(`a ${TASKS}-task project is interactive in under 2 seconds`, async ({ page 
 
   for (const [view, ms] of Object.entries(times)) test.info().annotations.push({ type: "time to interactive", description: `${view}: ${ms} ms` });
   console.log("Time to interactive, 500 tasks:", JSON.stringify(times));
-  for (const [view, ms] of Object.entries(times)) expect(ms, `${view} view`).toBeLessThan(TARGET_MS);
+  for (const [view, ms] of Object.entries(times)) expect.soft(ms, `${view} view took ${ms} ms`).toBeLessThan(TARGET_MS);
 });

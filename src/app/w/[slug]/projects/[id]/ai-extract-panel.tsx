@@ -437,7 +437,7 @@ function ReviewScreen({
                 </p>
               )}
               <input aria-label="Title" value={a.title} onChange={(e) => edit("actions", i, { title: e.target.value })} className={fieldClass} />
-              <div className="grid gap-2 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 <div>
                   <input
                     aria-label="Assignee"
@@ -478,7 +478,7 @@ function ReviewScreen({
       <Group title="Risks" count={review.risks.length}>
         {review.risks.map((r, i) => (
           <ReviewRow key={i} checked={r.checked} onCheck={(checked) => edit("risks", i, { checked })} where={r}>
-            <div className="grid gap-2 sm:grid-cols-[1fr_auto]">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_auto]">
               <input aria-label="Risk" value={r.title} onChange={(e) => edit("risks", i, { title: e.target.value })} className={fieldClass} />
               <LevelSelect label="Severity" value={r.severity} onChange={(severity) => edit("risks", i, { severity })} />
             </div>

@@ -44,8 +44,8 @@ function Home({ projects }: { projects: ProjectSummary[] }) {
         <Stat label="Completed this week" value={doneThisWeek} tone="good" />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-5">
-        <section className="lg:col-span-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
+        <section className="min-w-0 lg:col-span-3">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-lg font-semibold text-white">Up next</h2>
             <Link href={path("/my-work")} className="text-sm text-orange-400 hover:text-orange-300">
@@ -65,7 +65,7 @@ function Home({ projects }: { projects: ProjectSummary[] }) {
           </div>
         </section>
 
-        <section className="lg:col-span-2">
+        <section className="min-w-0 lg:col-span-2">
           <h2 className="mb-3 text-lg font-semibold text-white">Projects</h2>
           <ul className="space-y-3">
             {projects.map((p) => {

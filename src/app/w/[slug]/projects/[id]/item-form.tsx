@@ -86,7 +86,7 @@ export default function ItemForm({
         <textarea name="details" rows={2} maxLength={5000} defaultValue={initial?.details ?? ""} className={inputClass} />
       </label>
       {(showAssignee || showDue || showPriority) && (
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {showAssignee && (
             <label className="block">
               <span className="text-xs font-medium text-slate-300">{type === "question" ? "Who should answer" : "Assignee"}</span>

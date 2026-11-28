@@ -28,7 +28,7 @@ export default function ReviewsView({
 }) {
   const [error, setError] = useState<string>();
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
       <Milestones projectId={projectId} milestones={milestones} onError={setError} />
       <div className="space-y-4">
         <ErrorNote error={error} />
@@ -175,7 +175,7 @@ function Reviews({
             <span className={label}>Name</span>
             <input value={name} onChange={(e) => setName(e.target.value)} maxLength={200} required placeholder="60% design review" aria-label="Review name" className={input} />
           </label>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="block">
               <span className={label}>Milestone</span>
               <select value={milestone} onChange={(e) => setMilestone(e.target.value)} aria-label="Review milestone" className={input}>

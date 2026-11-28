@@ -67,7 +67,7 @@ export function ProfileForm({ fullName, companyName }: { fullName: string; compa
   return (
     <form action={action} className="space-y-4">
       <Result state={state} />
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Input label="Full name" name="fullName" autoComplete="name" defaultValue={fullName} required maxLength={120} />
         <Input label="Company" name="companyName" autoComplete="organization" defaultValue={companyName} maxLength={120} />
       </div>
@@ -84,7 +84,7 @@ export function EmailForm({ email, locked }: { email: string; locked: boolean })
       <p className="text-sm text-slate-400">
         Current email: <span className="font-medium text-slate-200">{email}</span>
       </p>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Input label="New email" name="email" type="email" autoComplete="email" required disabled={locked} />
         <Input label="Current password" name="password" type="password" autoComplete="current-password" required disabled={locked} />
       </div>
@@ -101,7 +101,7 @@ export function PasswordForm({ locked }: { locked: boolean }) {
     <form action={action} className="space-y-4">
       <Result state={state} />
       <Input label="Current password" name="current" type="password" autoComplete="current-password" required disabled={locked} />
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Input
           label="New password"
           name="password"

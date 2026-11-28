@@ -66,7 +66,7 @@ export default function RfisView({
               <Icon name="plus" /> New RFI
             </button>
           )}
-          <div className="flex gap-1 rounded-lg border border-white/10 p-1" role="group" aria-label="Filter RFIs">
+          <div className="flex flex-wrap gap-1 rounded-lg border border-white/10 p-1" role="group" aria-label="Filter RFIs">
             {(["all", ...RFI_STATUSES.map((s) => s.id)] as Filter[]).map((f) => (
               <button
                 key={f}
@@ -109,7 +109,7 @@ export default function RfisView({
           No RFIs yet. Add one, highlight a question in your notes, or use &ldquo;Create RFI&rdquo; on a question in Decisions &amp; Risks.
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-white/10">
+        <div className="relative overflow-x-auto rounded-xl border border-white/10">
           <table className="w-full min-w-[820px] text-sm">
             <thead className="bg-slate-900/80 text-left text-xs font-medium text-slate-400">
               <tr>
@@ -259,7 +259,7 @@ function NewRfi({ projectId, seed, onDone }: { projectId: string; seed: string |
         <span className={label}>Question</span>
         <textarea value={question} onChange={(e) => setQuestion(e.target.value)} rows={4} maxLength={10000} aria-label="RFI question" className={input} />
       </label>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
           <span className={label}>Ball in court</span>
           <AssigneePicker assignee={owner.assignee} assigneeId={owner.assignee_id} onChange={setOwner} />
@@ -375,7 +375,7 @@ function RfiPanel({ rfiId, listRfi, registers, onClose }: { rfiId: string; listR
             <span className={label}>Question</span>
             <BlurField ariaLabel="Question" multiline value={rfi.question} maxLength={10000} onSave={(question) => save({ question })} />
           </label>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <label className="block">
               <span className={label}>Status</span>
               <select aria-label="Status" value={rfi.status} onChange={(e) => save({ status: e.target.value as RfiStatus })} className={input}>

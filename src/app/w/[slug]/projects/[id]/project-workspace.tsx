@@ -161,7 +161,7 @@ function Workspace({
     <div className="flex flex-col gap-5">
       <ProjectHeader project={project} taskCount={tasks.length} sharedWith={sharedWith} />
 
-      <div className="-mx-4 overflow-x-auto px-4 sm:-mx-8 sm:px-8">
+      <div className="-mx-4 relative overflow-x-auto px-4 sm:-mx-8 sm:px-8">
         <div role="tablist" aria-label="Project views" className="flex min-w-max gap-1 border-b border-white/10">
           {VIEWS.map((v) => (
             <button

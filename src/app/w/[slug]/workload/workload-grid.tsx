@@ -87,7 +87,7 @@ export default function WorkloadGrid({ slug, enabled }: { slug: string; enabled:
       {grid.people.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-white/15 px-6 py-10 text-center text-slate-400">No open tasks. Nice.</div>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-white/10">
+        <div role="region" aria-label="Workload by week" tabIndex={0} className="relative overflow-x-auto rounded-xl border border-white/10">
           <table className="w-full min-w-[720px] text-sm" aria-label="Workload">
             <thead className="bg-slate-900/80 text-xs font-medium text-slate-400">
               <tr>

@@ -62,7 +62,7 @@ export default function BoardView({ project, sections, tasks, sorted = false }: 
         ))}
       </div>
 
-      <div className="-mx-4 overflow-x-auto px-4 pb-4 sm:-mx-8 sm:px-8">
+      <div className="-mx-4 relative overflow-x-auto px-4 pb-4 sm:-mx-8 sm:px-8">
         <div className="flex min-w-max items-start gap-4">
           {columns.map((column) => (
             <BoardColumn

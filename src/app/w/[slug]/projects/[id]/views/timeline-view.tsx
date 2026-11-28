@@ -117,7 +117,7 @@ export default function TimelineView({ sections, tasks, sorted = false }: { proj
         </span>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-white/10">
+      <div className="relative overflow-x-auto rounded-xl border border-white/10">
         <div className="relative" style={{ width: `calc(16rem + ${days.length * DAY}px)` }}>
           {/* Header: weeks + days */}
           <div className="sticky top-0 z-20 flex border-b border-white/10 bg-slate-900">
@@ -231,7 +231,6 @@ export default function TimelineView({ sections, tasks, sorted = false }: { proj
                         <div
                           role="button"
                           tabIndex={0}
-                          aria-label={`${t.title}: ${formatDate(from)} to ${formatDate(to)}. Drag to reschedule.`}
                           onKeyDown={(e) => e.key === "Enter" && openTask(t.id)}
                           onClick={() => {
                             if (moved.current) moved.current = false;
@@ -255,8 +254,13 @@ export default function TimelineView({ sections, tasks, sorted = false }: { proj
                             drag?.id === t.id ? "ring-2 ring-white/70" : ""
                           }`}
                         >
-                          {t.assignee && <Avatar name={t.assignee} />}
+                          {t.assignee && (
+                            <span aria-hidden className="contents">
+                              <Avatar name={t.assignee} />
+                            </span>
+                          )}
                           <span className="truncate">{t.title}</span>
+                          <span className="sr-only">{`, ${formatDate(from)} to ${formatDate(to)}. Drag to reschedule.`}</span>
                           <span data-handle="end" className="absolute inset-y-0 right-0 w-2 cursor-ew-resize bg-black/20 opacity-0 group-hover:opacity-100" />
                         </div>
                       ) : dated ? (

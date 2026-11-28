@@ -98,7 +98,7 @@ async function BillingContent({
 
       <CurrentPlan workspace={workspace} plan={plan} live={live} />
 
-      <section className="grid gap-4 sm:grid-cols-3" aria-label="Usage">
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label="Usage">
         <Meter label="Seats used" used={plan.seatsUsed} limit={plan.seats} format={(n) => String(n)} note="Guests are free" />
         <Meter label="AI runs this month" used={plan.aiRunsUsed} limit={plan.aiRuns} format={(n) => n.toLocaleString()} note="Resets on the 1st" />
         <Meter label="File storage" used={plan.storageBytesUsed} limit={plan.storageBytes} format={formatBytes} />

@@ -144,7 +144,7 @@ export default function TaskLinks({ task }: { task: Task }) {
       </div>
 
       {(extras.rfis.length > 0 || extras.submittals.length > 0 || task.rfi_id || task.submittal_id) && (
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <label className="text-sm text-slate-400">
             <span className="mb-1 block text-xs font-semibold uppercase tracking-wider text-slate-500">RFI</span>
             <select

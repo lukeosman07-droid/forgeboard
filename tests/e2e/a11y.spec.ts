@@ -26,7 +26,9 @@ async function expectNoSidewaysScroll(page: Page, name: string) {
       }
       return false;
     };
-    const wide = [...document.body.querySelectorAll("*")].filter((el) => el.getBoundingClientRect().right > width + 1 && !scrolls(el));
+    // A positioned element can escape a scroll box that isn't its containing block, so list those too.
+    const escapes = (el: Element) => ["absolute", "fixed"].includes(getComputedStyle(el).position);
+    const wide = [...document.body.querySelectorAll("*")].filter((el) => el.getBoundingClientRect().right > width + 1 && (!scrolls(el) || escapes(el)));
     const leaves = wide.filter((el) => !wide.some((other) => other !== el && el.contains(other)));
     const describe = (el: Element) =>
       `<${el.tagName.toLowerCase()} class="${(el.getAttribute("class") ?? "").slice(0, 90)}"> right=${Math.round(el.getBoundingClientRect().right)} "${(el.textContent ?? "").trim().slice(0, 40)}"`;

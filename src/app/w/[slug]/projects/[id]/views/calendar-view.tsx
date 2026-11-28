@@ -63,7 +63,7 @@ export default function CalendarView({ project, sections, tasks }: { project: Pr
           </button>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-white/10">
+        <div className="relative overflow-x-auto rounded-xl border border-white/10">
           <div className="grid min-w-[700px] grid-cols-7">
             {WEEKDAYS.map((d) => (
               <div key={d} className="border-b border-white/10 bg-slate-900/80 py-2 text-center text-xs font-medium text-slate-400">

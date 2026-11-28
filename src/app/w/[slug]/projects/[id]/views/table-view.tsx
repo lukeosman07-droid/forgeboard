@@ -134,7 +134,7 @@ function GroupTable({
       <GroupHeader group={group} collapsed={collapsed} onToggle={() => setCollapsed((c) => !c)} doneCount={done} />
 
       {!collapsed && (
-        <div className="mt-2 overflow-x-auto rounded-xl border border-white/10">
+        <div className="mt-2 relative overflow-x-auto rounded-xl border border-white/10">
           <div className="min-w-[900px]">
             <div className={`grid ${COLS} border-b border-white/10 bg-slate-900/80 text-xs font-medium text-slate-400`}>
               <div className="flex items-center gap-2 py-2 pl-5">Task</div>

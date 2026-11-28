@@ -97,9 +97,9 @@ export default function OverviewView({
         </a>
       </p>
 
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         <Panel title="Status">
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-6">
             <Donut counts={counts} total={total} pct={pct} />
             <ul className="space-y-2 text-sm">
               {STATUSES.map((s) => (
@@ -151,7 +151,7 @@ export default function OverviewView({
         </Panel>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Panel title={`Overdue (${overdue.length})`}>
           {overdue.length === 0 ? (
             <p className="text-sm text-slate-500">Nothing overdue. Nice work.</p>
@@ -214,7 +214,7 @@ function Stat({ label, value, sub, tone }: { label: string; value: string | numb
 
 function Panel({ title, action, children }: { title: string; action?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <section className="rounded-xl border border-white/10 bg-slate-900/60 p-5">
+    <section className="min-w-0 rounded-xl border border-white/10 bg-slate-900/60 p-5">
       <div className="mb-4 flex items-center justify-between">
         <h3 className="text-sm font-semibold text-white">{title}</h3>
         {action}
@@ -367,7 +367,7 @@ function AiStatusReport({ projectId, usage }: { projectId: string; usage: Usage 
             <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${HEALTH[report.health].className}`}>{HEALTH[report.health].label}</span>
             <p className="font-medium text-white">{report.headline}</p>
           </div>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <ReportList title="Highlights" items={report.highlights} />
             <ReportList title="Concerns" items={report.concerns} empty="No concerns right now." />
             <ReportList title="Next steps" items={report.next_steps} />

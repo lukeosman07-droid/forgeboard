@@ -129,7 +129,7 @@ export default function NotificationForm({
             <span className="block text-xs text-slate-500">One email on days you have tasks overdue or due today or tomorrow.</span>
           </span>
         </label>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <label className="block text-sm">
             <span className="text-slate-400">Send it after</span>
             <select

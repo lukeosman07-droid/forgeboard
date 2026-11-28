@@ -56,7 +56,7 @@ function Comparison() {
   return (
     <div className="mx-auto mt-16 max-w-6xl">
       <h3 className="text-center text-2xl font-semibold text-white">Compare plans</h3>
-      <div className="mt-6 overflow-x-auto rounded-2xl border border-white/10">
+      <div className="mt-6 relative overflow-x-auto rounded-2xl border border-white/10">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead className="bg-white/5 text-slate-300">
             <tr>
